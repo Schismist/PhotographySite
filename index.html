@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VXNT Photography</title>
+<meta name="description" content="VXNT Photography — freelance events and portrait photographer in Pangasinan, Philippines.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar mono"><div><i class="rec"></i>VXNT Photography</div>
+<nav><a href="#work">Work</a><a href="#edit">Edit</a><a href="#book">Book</a><button class="tg mono" id="tg">Mode</button></nav></header>
+
+<div class="hero">
+<div class="mono" style="color:var(--mute)">Pangasinan, PH — Freelance — Events &amp; people</div>
+<h1><span>Vinz</span><span class="o">Behind</span><span>the lens</span></h1>
+<div class="row">
+<p>I shoot events and people the way they actually look when nobody is posing. Quick sessions, natural edits, files you can use.</p>
+<div class="cam"><div>SHUTTER <b id="sh">1/250</b></div><div>APERTURE <b id="ap">f/1.8</b></div><div>ISO <b id="iso">100</b></div><div style="color:var(--mute);margin-top:6px">move your mouse / tilt to adjust</div></div>
+</div></div>
+
+<div class="tick mono"><div id="tk"></div></div>
+
+<section id="work">
+<h2>Contact sheet</h2>
+<p class="sub">Hover to “develop” a frame. Tap one to open it. Use arrow keys to flip through.</p>
+<div class="tools mono" id="tools">
+<button class="on" data-f="all">All</button><button data-f="Events">Events</button><button data-f="Portraits">Portraits</button><button data-f="Moments">Moments</button>
+<a class="fbbtn" href="https://www.facebook.com/vxntphotography" target="_blank" rel="noopener">Preview with my photos</a><a class="fbbtn" href="https://www.instagram.com/vixie.nt/" target="_blank" rel="noopener">Instagram</a>
+</div>
+<div class="sheet" id="sheet"></div>
+</section>
+
+<section id="edit">
+<h2>Before / after</h2>
+<p class="sub">Drag to compare the straight-out-of-camera raw with the final edit.</p>
+<div class="ba" id="ba"><div class="l a"></div><div class="l b"></div><span class="t mono" style="left:8px">Raw (NEF)</span><span class="t mono" style="right:8px">Edited</span><div class="h"></div><input type="range" min="0" max="100" value="50" id="rg" aria-label="Before and after"></div>
+</section>
+
+<section id="book">
+<h2>Plan your shoot</h2>
+<p class="sub">Starter sessions begin at ₱500. Fill this in and I’ll get the message ready to send.</p>
+<div class="book">
+<div>
+<div class="mono">What are we shooting</div>
+<div class="opt" id="o1"><label><input type="radio" name="k" value="Event coverage" checked><span>Event</span></label><label><input type="radio" name="k" value="Portrait session"><span>Portraits</span></label><label><input type="radio" name="k" value="Graduation shots"><span>Graduation</span></label><label><input type="radio" name="k" value="Something else"><span>Other</span></label></div>
+<div class="mono">Length</div>
+<div class="opt" id="o2"><label><input type="radio" name="d" value="about 1 hour" checked><span>1 hr</span></label><label><input type="radio" name="d" value="about 2 hours"><span>2 hrs</span></label><label><input type="radio" name="d" value="half day"><span>Half day</span></label></div>
+<div class="mono">Your name</div><input class="fld" id="nm" placeholder="Name">
+<div class="mono">Date &amp; place</div><input class="fld" id="dt" placeholder="e.g. Dec 14, Lingayen">
+</div>
+<div><div class="mono" style="margin-bottom:6px">Your message</div><div class="out" id="out"></div>
+<div class="acts mono"><button class="btn" id="cp">Copy</button><a class="btn hot" id="sms" href="#">Send as text</a><a class="btn" href="https://www.instagram.com/vixie.nt/" target="_blank" rel="noopener">Instagram</a></div>
+<p class="mono" style="color:var(--mute);margin-top:14px">FB: <a href="https://www.facebook.com/vxntphotography" target="_blank" rel="noopener">VXNT Photography</a> · IG: <a href="https://www.instagram.com/vixie.nt/" target="_blank" rel="noopener">vixie.nt</a> · 0905 269 4401</p></div>
+</div>
+</section>
+
+<footer class="mono"><span>© 2026 VXNT Photography</span><span>Vince Andrei “Vinz” Laya</span></footer>
+
+<div class="lb" id="lb"><div class="mono" id="lbt"></div><div class="big" id="lbi"></div>
+<div class="ctl mono"><button id="pv">←</button><span id="lbn"></span><button id="nx">→</button><button id="cl">Close</button></div></div>
+
+<script src="script.js"></script>
+</body>
+</html>
