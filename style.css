@@ -48,8 +48,8 @@ h2{font-size:clamp(30px,6vw,56px);margin:0 0 6px;letter-spacing:-.03em;text-tran
 .lb button{background:none;border:1px solid #666;color:#eee;padding:8px 14px;cursor:pointer}
 .ba{position:relative;max-width:700px;aspect-ratio:3/2;border:1px solid var(--line);overflow:hidden;user-select:none;touch-action:none}
 .ba .l{position:absolute;inset:0;background-size:cover;background-position:center}
-.ba .a{background-image:url(photos/before.jpg)}
-.ba .b{background-image:url(photos/after.jpg);clip-path:inset(0 0 0 50%)}
+.ba .a{background-image:url(before.jpg)}
+.ba .b{background-image:url(after.jpg);clip-path:inset(0 0 0 50%)}
 .ba .h{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;pointer-events:none}
 .ba .h::after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:#000;width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
 .ba .t{position:absolute;top:8px;padding:2px 8px;background:#000a;color:#fff}
