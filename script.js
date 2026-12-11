@@ -1,10 +1,10 @@
 // PHOTOS: each line is one frame. src = file in the photos folder. m = optional camera info (leave "" to hide).
 var P=[
-{c:"Events",t:"Party moment",m:"",src:"photos/event-party.jpg",w:1},
-{c:"Portraits",t:"Portrait",m:"",src:"photos/portrait-outdoor.jpg"},
-{c:"Events",t:"Mascot visit",m:"",src:"photos/event-mascot.jpg"},
-{c:"Portraits",t:"Beach portrait",m:"",src:"photos/portrait-beach.jpg"},
-{c:"Moments",t:"Group shot",m:"",src:"photos/group-party.jpg"}];
+{c:"Events",t:"Party moment",m:"",src:"event-party.jpg",w:1},
+{c:"Portraits",t:"Portrait",m:"",src:"portrait-outdoor.jpg"},
+{c:"Events",t:"Mascot visit",m:"",src:"event-mascot.jpg"},
+{c:"Portraits",t:"Beach portrait",m:"",src:"portrait-beach.jpg"},
+{c:"Moments",t:"Group shot",m:"",src:"group-party.jpg"}];
 var tones=["#b5532c","#3e5a6b","#7a6a3a","#6b3d5a"];
 var sheet=document.getElementById("sheet"),cur="all",list=[],idx=0;
 function bg(p,i){return p.src?"url('"+p.src+"')":"linear-gradient(135deg,"+tones[i%4]+"55,"+tones[(i+1)%4]+"22)"}
