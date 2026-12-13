@@ -1,11 +1,12 @@
 // PHOTOS: each line is one frame. src = file in the photos folder. m = optional camera info (leave "" to hide).
 var P=[
-{c:"Events",t:"Party moment",m:"",src:"event-party.jpg",w:1},
-{c:"Portraits",t:"Portrait",m:"",src:"portrait-outdoor.jpg"},
-{c:"Events",t:"Mascot visit",m:"",src:"event-mascot.jpg"},
-{c:"Portraits",t:"Beach portrait",m:"",src:"portrait-beach.jpg"},
-{c:"Moments",t:"Group shot",m:"",src:"group-party.jpg"}];
+{c:"Events",t:"Party moment",m:"",src:"photos/event-party.jpg",w:1},
+{c:"Portraits",t:"Portrait",m:"",src:"photos/portrait-outdoor.jpg"},
+{c:"Events",t:"Mascot visit",m:"",src:"photos/event-mascot.jpg"},
+{c:"Portraits",t:"Portrait",m:"",src:"photos/portrait-kid.jpg"},
+{c:"Events",t:"Group shot",m:"",src:"photos/event-group.jpg"}];
 var tones=["#b5532c","#3e5a6b","#7a6a3a","#6b3d5a"];
+document.querySelectorAll("#tools button[data-f]").forEach(function(b){var f=b.getAttribute("data-f");if(f!=="all"&&!P.some(function(p){return p.c===f}))b.style.display="none"});
 var sheet=document.getElementById("sheet"),cur="all",list=[],idx=0;
 function bg(p,i){return p.src?"url('"+p.src+"')":"linear-gradient(135deg,"+tones[i%4]+"55,"+tones[(i+1)%4]+"22)"}
 function render(){sheet.innerHTML="";list=[];
@@ -44,12 +45,37 @@ document.getElementById("tk").innerHTML=words.repeat(8);
 // theme
 document.getElementById("tg").onclick=function(){var r=document.documentElement,d=r.getAttribute("data-theme");
 var dark=d?d==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.setAttribute("data-theme",dark?"light":"dark")};
-// booking
-function msg(){var g=function(n){return document.querySelector('input[name="'+n+'"]:checked').value};
-var nm=document.getElementById("nm").value||"[your name]",dt=document.getElementById("dt").value||"[date and place]";
-var t="Hi VXNT Photography! This is "+nm+". I’d like to book a "+g("k").toLowerCase()+" ("+g("d")+") on "+dt+". Are you available, and what’s the rate? Thank you!";
+// booking + calendar
+var booked={},sel="",vy,vm,CAL=document.getElementById("cal");
+function nowPH(){return new Date(Date.now()+8*36e5).toISOString().slice(0,10)}
+(function(){var t=nowPH();vy=+t.slice(0,4);vm=+t.slice(5,7)-1})();
+function pad(n){return String(n).padStart(2,"0")}
+function pretty(d){return new Date(d+"T00:00:00Z").toLocaleDateString("en",{weekday:"short",month:"long",day:"numeric",year:"numeric",timeZone:"UTC"})}
+function drawCal(){var t=nowPH(),ty=+t.slice(0,4),tm=+t.slice(5,7)-1,diff=(vy-ty)*12+vm-tm;
+var first=new Date(Date.UTC(vy,vm,1)).getUTCDay(),days=new Date(Date.UTC(vy,vm+1,0)).getUTCDate();
+var h='<div class="hd mono"><button type="button" id="cp_" aria-label="Previous month"'+(diff<=0?" disabled":"")+'>←</button><span>'+new Date(Date.UTC(vy,vm,1)).toLocaleDateString("en",{month:"long",year:"numeric",timeZone:"UTC"})+'</span><button type="button" id="cn_" aria-label="Next month"'+(diff>=11?" disabled":"")+'>→</button></div><div class="g">';
+"SMTWTFS".split("").forEach(function(x){h+='<div class="w mono">'+x+'</div>'});
+for(var i=0;i<first;i++)h+='<div class="e"></div>';
+for(var d=1;d<=days;d++){var s=vy+"-"+pad(vm+1)+"-"+pad(d),past=s<t,bk=!!booked[s];
+h+='<button type="button" class="d'+(bk?" bk":"")+(s===sel?" sl":"")+'" data-d="'+s+'"'+((past||bk)?" disabled":"")+' aria-label="'+s+(bk?" booked":"")+'">'+d+'</button>'}
+CAL.innerHTML=h+'</div>';
+document.getElementById("cp_").onclick=function(){vm--;if(vm<0){vm=11;vy--}drawCal()};
+document.getElementById("cn_").onclick=function(){vm++;if(vm>11){vm=0;vy++}drawCal()};
+CAL.querySelectorAll(".d").forEach(function(b){b.onclick=function(){sel=b.getAttribute("data-d");document.getElementById("dt").value=pretty(sel);drawCal();msg()}})}
+function loadAvail(){return fetch("/api/availability").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){booked={};(d.booked||[]).forEach(function(x){booked[x]=1});if(sel&&booked[sel]){sel="";document.getElementById("dt").value=""}drawCal()}).catch(function(){drawCal();document.getElementById("bst").textContent="Couldn’t check which dates are taken. You can still send a request and I’ll confirm."})}
+function msg(){var g=function(n){return document.querySelector('input[name="'+n+'"]:checked').value},v=function(i){return document.getElementById(i).value.trim()};
+var t="Hi VXNT Photography! This is "+(v("nm")||"[your name]")+". I’d like to book a "+g("k").toLowerCase()+" ("+g("d")+") on "+(sel?pretty(sel):"[pick a date]")+(v("pl")?" in "+v("pl"):"")+". Are you available, and what’s the rate? Thank you!";
 document.getElementById("out").textContent=t;document.getElementById("sms").href="sms:09052694401?&body="+encodeURIComponent(t);return t}
 document.querySelector(".book").addEventListener("input",msg);msg();
 document.getElementById("cp").onclick=function(){var t=msg(),b=this;
 (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="Copied"},function(){b.textContent="Select text above"})};
+document.getElementById("sub").onclick=function(){var btn=this,st=document.getElementById("bst"),v=function(i){return document.getElementById(i).value.trim()},g=function(n){return document.querySelector('input[name="'+n+'"]:checked').value};
+if(!sel||!v("nm")||!v("ct")){st.textContent="Please pick a date and fill in your name and contact.";return}
+btn.disabled=true;st.textContent="Sending…";
+fetch("/api/book",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:v("nm"),contact:v("ct"),place:v("pl"),notes:v("nt"),date:sel,type:g("k"),length:g("d"),website:document.getElementById("hp").value})})
+.then(function(r){return r.json().catch(function(){return{}}).then(function(j){return{ok:r.ok,j:j}})})
+.then(function(x){if(x.ok){st.textContent="Request sent! I’ll message you to confirm. The date is held once I approve it.";["nm","ct","pl","nt"].forEach(function(i){document.getElementById(i).value=""});msg()}
+else{st.textContent=x.j.error||"Something went wrong. Please message me directly.";loadAvail().then(function(){})}btn.disabled=false})
+.catch(function(){st.textContent="Couldn’t reach the server. Please message me directly below.";btn.disabled=false})};
+drawCal();loadAvail();
 render();

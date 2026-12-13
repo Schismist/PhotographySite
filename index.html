@@ -13,7 +13,7 @@
 
 <div class="hero">
 <div class="mono" style="color:var(--mute)">Pangasinan, PH — Freelance — Events &amp; people</div>
-<h1><span>Vinz</span><span class="o">Behind</span><span>the lens</span></h1>
+<h1><span>VXNT</span><span class="o">Behind</span><span>the lens</span></h1>
 <div class="row">
 <p>I shoot events and people the way they actually look when nobody is posing. Quick sessions, natural edits, files you can use.</p>
 <div class="cam"><div>SHUTTER <b id="sh">1/250</b></div><div>APERTURE <b id="ap">f/1.8</b></div><div>ISO <b id="iso">100</b></div><div style="color:var(--mute);margin-top:6px">move your mouse / tilt to adjust</div></div>
@@ -38,20 +38,32 @@
 </section>
 
 <section id="book">
-<h2>Plan your shoot</h2>
-<p class="sub">Starter sessions begin at ₱500. Fill this in and I’ll get the message ready to send.</p>
+<h2>Book a date</h2>
+<p class="sub">Pick a date, tell me about your shoot and send the request. Dates marked booked are taken. I’ll confirm by message and the date is held once I approve it.</p>
 <div class="book">
 <div>
-<div class="mono">What are we shooting</div>
+<div class="cal" id="cal"></div>
+<div class="legend mono"><span><i class="k free"></i>Available</span><span><i class="k bk"></i>Booked</span><span><i class="k sl"></i>Your pick</span></div>
+<div class="mono" style="margin-top:20px">What are we shooting</div>
 <div class="opt" id="o1"><label><input type="radio" name="k" value="Event coverage" checked><span>Event</span></label><label><input type="radio" name="k" value="Portrait session"><span>Portraits</span></label><label><input type="radio" name="k" value="Graduation shots"><span>Graduation</span></label><label><input type="radio" name="k" value="Something else"><span>Other</span></label></div>
 <div class="mono">Length</div>
 <div class="opt" id="o2"><label><input type="radio" name="d" value="about 1 hour" checked><span>1 hr</span></label><label><input type="radio" name="d" value="about 2 hours"><span>2 hrs</span></label><label><input type="radio" name="d" value="half day"><span>Half day</span></label></div>
-<div class="mono">Your name</div><input class="fld" id="nm" placeholder="Name">
-<div class="mono">Date &amp; place</div><input class="fld" id="dt" placeholder="e.g. Dec 14, Lingayen">
 </div>
-<div><div class="mono" style="margin-bottom:6px">Your message</div><div class="out" id="out"></div>
-<div class="acts mono"><button class="btn" id="cp">Copy</button><a class="btn hot" id="sms" href="#">Send as text</a><a class="btn" href="https://www.instagram.com/vixie.nt/" target="_blank" rel="noopener">Instagram</a></div>
-<p class="mono" style="color:var(--mute);margin-top:14px">FB: <a href="https://www.facebook.com/vxntphotography" target="_blank" rel="noopener">VXNT Photography</a> · IG: <a href="https://www.instagram.com/vixie.nt/" target="_blank" rel="noopener">vixie.nt</a> · 0905 269 4401</p></div>
+<div>
+<div class="mono">Date</div><input class="fld" id="dt" placeholder="Pick a date on the calendar" readonly>
+<div class="mono">Your name</div><input class="fld" id="nm" placeholder="Name" maxlength="80">
+<div class="mono">Phone, Facebook or Instagram</div><input class="fld" id="ct" placeholder="So I can reach you" maxlength="120">
+<div class="mono">Place</div><input class="fld" id="pl" placeholder="e.g. Lingayen" maxlength="120">
+<div class="mono">Notes (optional)</div><textarea class="fld" id="nt" rows="3" maxlength="500" placeholder="Occasion, number of people, anything I should know"></textarea>
+<input type="text" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
+<button class="btn hot mono" id="sub" type="button">Send booking request</button>
+<p class="mono" id="bst" role="status" style="min-height:18px"></p>
+<details class="alt"><summary class="mono">Or message me directly</summary>
+<div class="out" id="out"></div>
+<div class="acts mono"><button class="btn" id="cp">Copy</button><a class="btn" id="sms" href="#">Send as text</a><a class="btn" href="https://www.instagram.com/vixie.nt/" target="_blank" rel="noopener">Instagram</a></div>
+</details>
+<p class="mono" style="color:var(--mute);margin-top:14px">FB: <a href="https://www.facebook.com/vxntphotography" target="_blank" rel="noopener">VXNT Photography</a> · IG: <a href="https://www.instagram.com/vixie.nt/" target="_blank" rel="noopener">vixie.nt</a> · 0905 269 4401</p>
+</div>
 </div>
 </section>
 

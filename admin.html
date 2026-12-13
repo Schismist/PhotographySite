@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Bookings admin — VXNT</title>
+<style>
+:root{--bg:#0d0c0b;--ink:#e9e4da;--mute:#8a847a;--hot:#d6361f;--ok:#3fa56b;--panel:#161412;--line:#3a3631;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;padding:18px;max-width:760px;margin:0 auto}
+h1{text-transform:uppercase;letter-spacing:-.02em}
+h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:30px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+input,button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);padding:9px 12px}
+button{cursor:pointer}button:hover{border-color:var(--ink)}
+.go{background:var(--ok);border-color:var(--ok);color:#fff}.no{color:#ff8a78}
+.card{background:var(--panel);border:1px solid var(--line);padding:14px;margin-bottom:10px}
+.card b{font-size:17px}.card p{margin:4px 0;color:var(--mute);font-size:14px;overflow-wrap:anywhere}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tag{font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border:1px solid var(--line);margin-left:8px}
+#err{color:#ff8a78}.empty{color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<div id="login"><h1>VXNT admin</h1>
+<input type="password" id="pw" placeholder="Admin password" autocomplete="current-password"> <button id="go" class="go">Log in</button>
+<p id="err"></p></div>
+
+<div id="app" hidden>
+<h1>Bookings</h1>
+<div class="row" style="margin:0"><button id="rf">Refresh</button><button id="lo">Log out</button></div>
+<h2>Pending requests</h2><div id="pend"></div>
+<h2>Booked dates</h2><div id="appr"></div>
+<h2>Block a date</h2>
+<div class="row" style="margin:0"><input type="date" id="bd"><input id="bn" placeholder="Note (optional)"><button id="bb">Block date</button></div>
+<h2>Declined and past</h2><div id="old"></div>
+</div>
+
+<script>
+var pw=sessionStorage.getItem("vxnt_pw")||"";
+var $=function(i){return document.getElementById(i)};
+function today(){return new Date(Date.now()+8*36e5).toISOString().slice(0,10)}
+function pretty(d){return new Date(d+"T00:00:00Z").toLocaleDateString("en",{weekday:"short",month:"short",day:"numeric",year:"numeric",timeZone:"UTC"})}
+async function api(method,body){
+  var r=await fetch("/api/admin",{method:method,headers:{"Authorization":"Bearer "+pw,"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});
+  var j=await r.json().catch(function(){return{}});
+  if(!r.ok)throw new Error(j.error||"Error "+r.status);return j}
+function el(t,txt,cls){var e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
+function btn(label,cls,fn){var b=el("button",label,cls);b.onclick=function(){b.disabled=true;fn().then(load).catch(function(e){alert(e.message);b.disabled=false})};return b}
+function card(b){
+  var c=el("div",null,"card"),h=el("b",pretty(b.date));h.appendChild(el("span",b.status,"tag"));c.appendChild(h);
+  c.appendChild(el("p",b.name+(b.contact?" · "+b.contact:"")));
+  var d=[b.type,b.length,b.place].filter(Boolean).join(" · ");if(d)c.appendChild(el("p",d));
+  if(b.notes)c.appendChild(el("p","“"+b.notes+"”"));
+  var r=el("div",null,"row");
+  if(b.status==="pending")r.appendChild(btn("Approve","go",function(){return api("POST",{action:"approve",id:b.id})}));
+  if(b.status!=="declined"&&b.name!=="Blocked")r.appendChild(btn("Decline","no",function(){return api("POST",{action:"decline",id:b.id})}));
+  r.appendChild(btn(b.name==="Blocked"?"Unblock":"Delete","no",function(){if(!confirm("Delete this entry?"))return Promise.reject(new Error("Cancelled"));return api("POST",{action:"delete",id:b.id})}));
+  c.appendChild(r);return c}
+function fill(id,list){var box=$(id);box.textContent="";if(!list.length)box.appendChild(el("p","Nothing here.","empty"));list.forEach(function(b){box.appendChild(card(b))})}
+async function load(){
+  try{var j=await api("GET");var t=today(),L=j.bookings;
+  fill("pend",L.filter(function(b){return b.status==="pending"&&b.date>=t}));
+  fill("appr",L.filter(function(b){return b.status==="approved"&&b.date>=t}));
+  fill("old",L.filter(function(b){return b.status==="declined"||b.date<t}).reverse());
+  $("login").hidden=true;$("app").hidden=false}
+  catch(e){$("app").hidden=true;$("login").hidden=false;$("err").textContent=pw?e.message:"";sessionStorage.removeItem("vxnt_pw")}}
+$("go").onclick=function(){pw=$("pw").value;sessionStorage.setItem("vxnt_pw",pw);load()};
+$("pw").onkeydown=function(e){if(e.key==="Enter")$("go").click()};
+$("rf").onclick=load;
+$("lo").onclick=function(){sessionStorage.removeItem("vxnt_pw");pw="";location.reload()};
+$("bb").onclick=function(){if(!$("bd").value)return alert("Pick a date");
+  api("POST",{action:"block",date:$("bd").value,note:$("bn").value}).then(function(){$("bn").value="";load()}).catch(function(e){alert(e.message)})};
+if(pw)load();
+</script>
+</body>
+</html>
